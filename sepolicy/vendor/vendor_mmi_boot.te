@@ -1,0 +1,1 @@
+allow vendor_mmi_boot kmsg_device:chr_file w_file_perms;
