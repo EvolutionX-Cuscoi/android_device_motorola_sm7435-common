@@ -1,0 +1,28 @@
+type batt_health, domain;
+type batt_health_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(batt_health)
+
+type persist_batt_file, file_type;
+type vendor_power_supply_logger_file, file_type, data_file_type;
+
+allow batt_health self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+
+r_dir_file(batt_health, sysfs_batteryinfo)
+r_dir_file(batt_health, vendor_sysfs_usb_supply)
+r_dir_file(batt_health, sysfs_thermal)
+allow batt_health vendor_sysfs_battery_supply:dir r_dir_perms;
+allow batt_health vendor_sysfs_battery_supply:file rw_file_perms;
+allow batt_health vendor_sysfs_battery_supply:lnk_file r_file_perms;
+
+allow batt_health mnt_vendor_file:dir search;
+allow batt_health persist_batt_file:dir rw_dir_perms;
+allow batt_health persist_batt_file:file create_file_perms;
+
+allow batt_health vendor_data_file:dir search;
+allow batt_health vendor_power_supply_logger_file:dir create_dir_perms;
+allow batt_health vendor_power_supply_logger_file:file create_file_perms;
+
+allow batt_health sysfs:dir r_dir_perms;
+# ro.sys.battery.FirstUsageDate is labeled in moto system_ext only and is
+# never set on this rom
+dontaudit batt_health default_prop:file r_file_perms;
