@@ -60,6 +60,7 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 # Kernel
 BOARD_KERNEL_CMDLINE += \
     console=ttynull \
+    log_buf_len=1M \
     nosoftlockup \
     printk.devkmsg=on \
     qcom_geni_serial.con_enabled=0 \
