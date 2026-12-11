@@ -294,7 +294,6 @@ ro.soc.manufacturer=QTI
 
 # Surfaceflinger
 ro.surface_flinger.enable_frame_rate_override=true
-ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
 ro.surface_flinger.game_default_frame_rate_override=60
 ro.surface_flinger.has_HDR_display=false
 ro.surface_flinger.has_wide_color_display=true
